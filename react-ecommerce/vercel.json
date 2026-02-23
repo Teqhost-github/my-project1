@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",  // 匹配所有路径（包括子路由，如 /product/123）
+      "destination": "/index.html"  // 重定向到首页入口文件
+    }
+  ],
+  // 可选：补充静态资源的MIME类型配置，避免额外解析问题
+  "headers": [
+    {
+      "source": "**/*.html",
+      "headers": [{"key": "Content-Type", "value": "text/html; charset=utf-8"}]
+    },
+    {
+      "source": "**/*.js",
+      "headers": [{"key": "Content-Type", "value": "application/javascript"}]
+    }
+  ]
+}
